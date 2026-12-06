@@ -5,8 +5,14 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"apps/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs,json,md,yml,yaml,css}\" \"packages/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs,json,md,yml,yaml,css}\" README.md package.json pnpm-workspace.yaml turbo.json .prettierrc.json",
+    "format": "pnpm --parallel --filter web --filter api run format",
     "check-types": "turbo run check-types",
+    "db:generate": "pnpm --filter @repo/db db:generate",
+    "db:validate": "pnpm --filter @repo/db db:validate",
+    "db:migrate": "pnpm --filter @repo/db db:migrate",
+    "db:deploy": "pnpm --filter @repo/db db:deploy",
+    "db:studio": "pnpm --filter @repo/db db:studio",
+    "db:reset": "pnpm --filter @repo/db db:reset",
     "prepare": "husky"
   },
   "devDependencies": {
