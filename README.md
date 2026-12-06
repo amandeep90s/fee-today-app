@@ -11,7 +11,7 @@ Fee Today is a monorepo for a coaching-centre fee management application.
 
 - `@repo/oxlint-config` provides the Oxlint rules used by both apps.
 - `@repo/typescript-config` provides shared TypeScript presets.
-- The root Prettier configuration is shared across the workspace.
+- The root Prettier configuration and Tailwind class sorter are shared across the workspace.
 - Husky runs lint-staged before commits to lint and format staged files.
 
 ## Common commands
