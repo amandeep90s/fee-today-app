@@ -27,6 +27,7 @@ out/
 build
 dist
 *.tsbuildinfo
+packages/db/src/generated/prisma/
 
 
 # Debug
