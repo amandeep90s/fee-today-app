@@ -5,13 +5,28 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "format": "prettier --write \"apps/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs,json,md,yml,yaml,css}\" \"packages/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs,json,md,yml,yaml,css}\" README.md package.json pnpm-workspace.yaml turbo.json .prettierrc.json",
+    "check-types": "turbo run check-types",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
+  },
+  "lint-staged": {
+    "apps/api/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs}": [
+      "pnpm --filter api exec oxlint --fix",
+      "prettier --write"
+    ],
+    "apps/web/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs}": [
+      "pnpm --filter web exec oxlint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": "prettier --write"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
